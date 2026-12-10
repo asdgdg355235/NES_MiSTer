@@ -3,6 +3,10 @@
 
 module osd
 (
+`ifdef MISTER_COMPONENT_LUT
+    input [23:0] component_in,
+    output reg [23:0] component_out,
+`endif
 	input         clk_sys,
 	input         io_osd,
 	input         io_strobe,
@@ -264,6 +268,14 @@ always @(posedge clk_video) begin
 	reg vs1,vs2,vs3;
 	reg hs1,hs2,hs3;
 
+`ifdef MISTER_COMPONENT_LUT
+    reg [23:0] raw1, raw2, raw3;
+    raw1 <= component_in;
+    raw2 <= osd_mux ? raw1 :
+        {ordout1[23:21],raw1[23:19],ordout1[15:13],raw1[15:11],ordout1[7:5],raw1[7:3]};
+    raw3 <= raw2;
+    component_out <= raw3;
+`endif
 	nrdout1 <= din;
 	ordout1 <= {{osd_pixel, osd_pixel, OSD_COLOR[2], din[23:19]},// 23:16
 	            {osd_pixel, osd_pixel, OSD_COLOR[1], din[15:11]},// 15:8

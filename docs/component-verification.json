@@ -1,0 +1,169 @@
+{
+  "tools": {
+    "Icarus": "12.0",
+    "Yosys": "0.52 fee39a3284c",
+    "slang": "12.2.0",
+    "python": "3.12.16",
+    "host GCC": "14.2.0",
+    "ARM GCC": "10.2.1",
+    "lcms": 2160,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "profile_sha256": "c4b2dbb116c91b6480d8b32f81299b5e9ce90dc16544ccda7ca685b426aef483",
+  "fixture_sha256": "262ef693e26f2aa66cd6578e7e0a5ce240160197dac98108e10416ad2faf14bd",
+  "fixture_crc32": "81b1a3f8",
+  "holdout": {
+    "validation": 15936,
+    "tuning": 1687,
+    "training": 7058,
+    "vertices": 4913
+  },
+  "monitor3_joint": {
+    "de00": {
+      "mean": 2.0185252124844837,
+      "median": 1.7027299802298017,
+      "p95": 4.612424563592742,
+      "p99": 6.9419253366128295,
+      "max": 14.94905993306152
+    },
+    "gray_de00": {
+      "mean": 3.3761007232391647,
+      "median": 3.0525159817876677,
+      "p95": 6.891708396638643,
+      "p99": 7.245698462625747,
+      "max": 8.240780407811423
+    },
+    "white_de00": 1.9146388736538094,
+    "gray_y_rmse": 0.009253470532947625,
+    "decoder_clip_percent": 0.2384538152610442,
+    "outside_calibration_percent": 0.0,
+    "near_black_codes": 4,
+    "near_black_y_reversals": 0,
+    "groups": {
+      "colorchecker": {
+        "mean": 2.8111249603016883,
+        "median": 2.613234397163162,
+        "p95": 5.452734908579121,
+        "p99": 6.144221459405503,
+        "max": 6.3173893161670485
+      },
+      "dense": {
+        "mean": 1.9987346315644312,
+        "median": 1.692817839669157,
+        "p95": 4.524287322176277,
+        "p99": 6.853432664744282,
+        "max": 14.94905993306152
+      },
+      "gray": {
+        "mean": 3.5167023230112258,
+        "median": 3.1728241634522263,
+        "p95": 6.891708396638643,
+        "p99": 7.4854772445981945,
+        "max": 8.240780407811423
+      },
+      "saturated": {
+        "mean": 1.2488492629010504,
+        "median": 1.0759427923658171,
+        "p95": 2.5168570200371017,
+        "p99": 3.3676351668521978,
+        "max": 3.6000952024853676
+      },
+      "shadow": {
+        "mean": 3.012758170186533,
+        "median": 2.49908334393508,
+        "p95": 7.099572611592348,
+        "p99": 9.492255593016774,
+        "max": 9.776344644749145
+      },
+      "skin": {
+        "mean": 2.6769294515325495,
+        "median": 2.6769294515325495,
+        "p95": 3.909456022491026,
+        "p99": 4.0190139399095575,
+        "max": 4.04640341926419
+      }
+    }
+  },
+  "exhaustive": {
+    "pixels": 16777216,
+    "channels": 50331648,
+    "max_abs_lsb12": 1.7958333333333485,
+    "mean_abs_lsb12": 0.2522904314928586
+  },
+  "synthetic_matrix_joint": {
+    "mean": 1.3346111611745897,
+    "median": 0.9460532664812031,
+    "p95": 3.935862910205758,
+    "p99": 5.891450192310653,
+    "max": 7.7455228100779605
+  },
+  "simulated_only": true,
+  "rtl_log": [
+    "PASS raw and legacy mixer lanes across 1200 pixel enables",
+    "PASS native DAC, OSD, RGB, HDMI, scaled, YC and mode transitions",
+    "monitor3.mcl inferred RAM sys/vid half periods 5/7, phase 0",
+    "PASS 29745 consecutive pixel comparisons",
+    "monitor3.mcl RAM model sys/vid half periods 11/3, phase 2",
+    "PASS 29745 consecutive pixel comparisons",
+    "identity.mcl inferred RAM sys/vid half periods 5/7, phase 0",
+    "PASS 29745 consecutive pixel comparisons",
+    "identity.mcl RAM model sys/vid half periods 11/3, phase 2",
+    "PASS 29745 consecutive pixel comparisons",
+    "stress.mcl inferred RAM sys/vid half periods 5/7, phase 0",
+    "PASS 29745 consecutive pixel comparisons",
+    "stress.mcl RAM model sys/vid half periods 11/3, phase 2",
+    "PASS 29745 consecutive pixel comparisons"
+  ],
+  "stock_gamma_pixels": 17408,
+  "synthesis": {
+    "dual_clock_banks": [
+      729,
+      648,
+      648,
+      576,
+      648,
+      576,
+      576,
+      512
+    ],
+    "M10K_256x40_estimate": 23,
+    "logic_wrapper": {
+      "ALUT2": 256,
+      "ALUT3": 252,
+      "ALUT4": 443,
+      "ALUT5": 404,
+      "ALUT6": 246,
+      "ALUT_ARITH": 562,
+      "FF": 1491,
+      "MUL18x18": 9
+    },
+    "stock_vga_out": {
+      "ALUT2": 52,
+      "ALUT3": 82,
+      "ALUT4": 53,
+      "ALUT5": 78,
+      "ALUT6": 53,
+      "ALUT_ARITH": 39,
+      "FF": 278
+    }
+  },
+  "arm": {
+    "MiSTer_groovy": "84cb9370f1f0d0153174c12486b776e612406561e2e9896c42d9a4ddee9e903e",
+    "MiSTer_groovy_XDP": "abddd6cfba5f5bab6fb299380cf9c9bb253ff6204ba27d34ef3eb5dbc47bd222"
+  },
+  "slang": {
+    "stock": {
+      "errors": 254,
+      "warnings": 112
+    },
+    "feature omitted": {
+      "errors": 254,
+      "warnings": 112
+    },
+    "feature enabled": {
+      "errors": 254,
+      "warnings": 112
+    }
+  }
+}

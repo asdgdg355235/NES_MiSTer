@@ -1,0 +1,4 @@
+read_verilog -lib -sv tests/altsyncram_model.sv
+read_verilog -sv -DMISTER_COMPONENT_M10K sys/component_lut.sv sys/component_upload.sv sys/component_video.sv sys/vga_out.sv tests/component_resource.sv
+synth_intel_alm -top component_resource -noiopad -noclkbuf
+stat

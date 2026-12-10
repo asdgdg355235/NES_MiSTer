@@ -85,3 +85,7 @@ The Miracle Piano is a MIDI keyboard compatible with the Miracle Piano Education
 
 Key: **Supported+Save state**, Supported, ~~Not Supported~~. Mappers that are not existent or not useful are blank.
 
+
+## Native component correction
+
+The feature branch supports MCL3 v1 correction on native analog YPbPr. The [engineering report](docs/component-engineering.md) covers the RGB paths, verification and resource estimates. The [local build and installation guide](docs/component-local.md) includes the three Quartus configurations, report collection, ARM builds and rollback.

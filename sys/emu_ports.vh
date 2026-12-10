@@ -20,6 +20,10 @@ output        CE_PIXEL,
 output [12:0] VIDEO_ARX,
 output [12:0] VIDEO_ARY,
 
+`ifdef MISTER_COMPONENT_LUT
+output [23:0] COMPONENT_RGB,
+output        COMPONENT_NATIVE,
+`endif
 output  [7:0] VGA_R,
 output  [7:0] VGA_G,
 output  [7:0] VGA_B,
