@@ -39,6 +39,7 @@ module component_lut (
 
     wire [35:0] bank_q[0:7];
     genvar i;
+    generate
     for (i=0; i<8; i=i+1) begin : bank
         localparam NR = 9-((i>>2)&1), NG = 9-((i>>1)&1), NB = 9-(i&1);
         localparam AW = $clog2(NR*NG*NB);
@@ -79,6 +80,7 @@ module component_lut (
 `endif
     end
 
+    endgenerate
     reg [11:0] order1, order2;
     reg [26:0] frac1, frac2, frac3, frac4;
     reg [35:0] vertex[0:3];
@@ -95,6 +97,7 @@ module component_lut (
         vertex[3] <= bank_q[order2[2:0]];
     end
     genvar ch;
+    generate
     for (ch=0; ch<3; ch=ch+1) begin : channel
         reg signed [12:0] d[0:2];
         reg signed [22:0] p[0:2];
@@ -117,4 +120,5 @@ module component_lut (
             value <= rounded < 0 ? 12'd0 : rounded >= 23'sd1048576 ? 12'hfff : rounded[19:8];
         assign component[ch*12+:12] = value;
     end
+    endgenerate
 endmodule
