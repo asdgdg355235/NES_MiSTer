@@ -51,7 +51,7 @@ module component_lut (
     generate
     for (i=0; i<8; i=i+1) begin : bank
         localparam NR = 9-((i>>2)&1), NG = 9-((i>>1)&1), NB = 9-(i&1);
-        localparam AW = $clog2(NR*NG*NB);
+        localparam integer AW = (i == 7) ? 9 : 10;
         wire [3:0] rr = {1'b0,r[3:1]} + (r[0] && !(i&4));
         wire [3:0] gg = {1'b0,g[3:1]} + (g[0] && !(i&2));
         wire [3:0] bb = {1'b0,b[3:1]} + (b[0] && !(i&1));
