@@ -37,6 +37,15 @@ module component_lut (
         end
     end
 
+    // Constant strides of 8 or 9 need shifts and at most one add each.
+    function automatic [9:0] linear(input [3:0] x, y, z, input stride_g9, stride_b9);
+        reg [6:0] row;
+        begin
+            row = {x,3'b0} + (stride_g9 ? x : 4'd0) + y;
+            linear = {row,3'b0} + (stride_b9 ? row : 7'd0) + z;
+        end
+    endfunction
+
     wire [35:0] bank_q[0:7];
     genvar i;
     generate
@@ -47,17 +56,9 @@ module component_lut (
         wire [3:0] gg = {1'b0,g[3:1]} + (g[0] && !(i&2));
         wire [3:0] bb = {1'b0,b[3:1]} + (b[0] && !(i&1));
         reg [AW-1:0] address;
-        // Constant strides of 8 or 9 need shifts and at most one add each.
-        function automatic [AW-1:0] linear(input [3:0] x, y, z);
-            reg [6:0] row;
-            begin
-                row = {x,3'b0} + ((NG==9) ? x : 4'd0) + y;
-                linear = {row,3'b0} + ((NB==9) ? row : 7'd0) + z;
-            end
-        endfunction
-        wire [AW-1:0] write_address = linear(wr_r[4:1],wr_g[4:1],wr_b[4:1]);
+        wire [AW-1:0] write_address = linear(wr_r[4:1],wr_g[4:1],wr_b[4:1], NG==9, NB==9);
         wire wen = wr && {wr_r[0],wr_g[0],wr_b[0]} == i;
-        always @(posedge clk) address <= linear(rr,gg,bb);
+        always @(posedge clk) address <= linear(rr,gg,bb, NG==9, NB==9);
 `ifdef MISTER_COMPONENT_M10K
         // Write on clock0. Port B samples its address on clock1. One read edge.
         altsyncram #(
